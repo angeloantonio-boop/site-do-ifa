@@ -1,10 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Montserrat, Open_Sans } from 'next/font/google'
 import './globals.css'
 
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  variable: '--font-montserrat',
+  weight: ['400', '600', '700', '800'],
+})
+
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  variable: '--font-open-sans',
+  weight: ['400', '600', '700'],
+})
+
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'Pegada Hídrica: Conceitos e suas Aplicações | IFA Biologia',
+  description:
+    'Entenda o consumo de água do seu dia a dia e aprenda a reduzir o seu impacto. Conceitos e aplicações da pegada hídrica.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -39,8 +53,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="pt-BR" className={`bg-background ${montserrat.variable} ${openSans.variable}`}>
+      <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
