@@ -1,4 +1,17 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+
+const tabs = [
+  { label: "Biologia", href: "/", color: "text-brand-green" },
+  { label: "Matemática", href: "/matematica", color: "text-brand-blue" },
+  { label: "Química", href: "/quimica", color: "text-[#7fe3ef]" },
+]
+
 export function SiteHeader() {
+  const pathname = usePathname()
+
   return (
     <header className="border-t-4 border-brand-purple">
       <div className="bg-gradient-to-r from-[#3aaa35] via-[#37a94a] to-[#1f9e56]">
@@ -14,25 +27,32 @@ export function SiteHeader() {
           </div>
 
           <nav className="flex items-end gap-1 sm:gap-2" aria-label="Disciplinas">
-            <a
-              href="#"
-              aria-current="page"
-              className="rounded-t-md border-t-4 border-brand-purple bg-background px-4 py-3 font-heading text-sm font-bold text-brand-purple sm:text-base"
-            >
-              Biologia
-            </a>
-            <a
-              href="#"
-              className="px-3 py-3 font-heading text-sm font-bold text-brand-blue transition-opacity hover:opacity-80 sm:text-base"
-            >
-              Matemática
-            </a>
-            <a
-              href="#"
-              className="px-3 py-3 font-heading text-sm font-bold text-[#7fe3ef] transition-opacity hover:opacity-80 sm:text-base"
-            >
-              Química
-            </a>
+            {tabs.map((tab) => {
+              const isActive = pathname === tab.href
+
+              if (isActive) {
+                return (
+                  <Link
+                    key={tab.href}
+                    href={tab.href}
+                    aria-current="page"
+                    className={`rounded-t-md border-t-4 border-brand-purple bg-background px-4 py-3 font-heading text-sm font-bold ${tab.color} sm:text-base`}
+                  >
+                    {tab.label}
+                  </Link>
+                )
+              }
+
+              return (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  className={`px-3 py-3 font-heading text-sm font-bold text-white/90 transition-opacity hover:opacity-80 sm:text-base`}
+                >
+                  {tab.label}
+                </Link>
+              )
+            })}
           </nav>
         </div>
       </div>
